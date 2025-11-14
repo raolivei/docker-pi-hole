@@ -1,9 +1,11 @@
 # Docker Pi-hole - Cursor Rules
 
 ## Project Overview
+
 Docker containerization of Pi-hole network-wide ad blocker. Fork/maintainer of official Pi-hole Docker image.
 
 ## Project Structure
+
 ```
 docker-pi-hole/
 ├── src/                   # Container source files
@@ -19,32 +21,38 @@ docker-pi-hole/
 ## Code Conventions
 
 ### Shell Scripts
-- Use `#!/bin/bash` shebang
-- Follow shellcheck guidelines
-- Quote all variables
-- Use `set -e` for error handling
-- Comment complex logic
+
+-   Use `#!/bin/bash` shebang
+-   Follow shellcheck guidelines
+-   Quote all variables
+-   Use `set -e` for error handling
+-   Comment complex logic
 
 ### Dockerfile
-- Multi-stage builds when appropriate
-- Minimize layers
-- Use specific versions for reproducibility
-- Follow Docker best practices
+
+-   Multi-stage builds when appropriate
+-   Minimize layers
+-   Use specific versions for reproducibility
+-   Follow Docker best practices
 
 ### Git Workflow
-- Follow Pi-hole project conventions
-- Use conventional commits
-- Feature branches: `feature/<name>`
-- Test changes before PR
+
+-   Follow Pi-hole project conventions
+-   Use conventional commits
+-   Feature branches: `feature/<name>`
+-   Test changes before PR
+-   **Version Consistency**: Git tag versions must match Docker image tag versions. When creating a release, ensure the git tag (e.g., `v1.2.3`) matches the Docker image tag used in deployment manifests
 
 ## Common Tasks
 
 ### Building Image Locally
+
 ```bash
 ./build.sh [-l] [-f <ftl_branch>] [-c <core_branch>] [-w <web_branch>] [-t <tag>]
 ```
 
 ### Testing Changes
+
 ```bash
 cd test
 # Run test suite
@@ -54,12 +62,14 @@ pytest tests/test_specific.py
 ```
 
 ### Updating Pi-hole Components
-- FTL: Use `-f <branch>` flag in build.sh
-- Core: Use `-c <branch>` flag
-- Web: Use `-w <branch>` flag
-- Local FTL: Use `-l` flag (requires `src/pihole-FTL`)
+
+-   FTL: Use `-f <branch>` flag in build.sh
+-   Core: Use `-c <branch>` flag
+-   Web: Use `-w <branch>` flag
+-   Local FTL: Use `-l` flag (requires `src/pihole-FTL`)
 
 ### Adding Environment Variable
+
 1. Document in README.md
 2. Add to start.sh if needed
 3. Update examples/docker-compose.yml
@@ -68,6 +78,7 @@ pytest tests/test_specific.py
 ## Development Setup
 
 ### Build Image
+
 ```bash
 ./build.sh
 # Or with custom branches
@@ -75,6 +86,7 @@ pytest tests/test_specific.py
 ```
 
 ### Test Locally
+
 ```bash
 docker run -d \
   --name pihole-test \
@@ -88,42 +100,48 @@ docker run -d \
 ## Important Notes
 
 ### Version Compatibility
-- **Pi-hole v6** contains breaking changes from v5
-- Environment variable names changed
-- Script locations may have changed
-- Read upgrade notes in README
+
+-   **Pi-hole v6** contains breaking changes from v5
+-   Environment variable names changed
+-   Script locations may have changed
+-   Read upgrade notes in README
 
 ### Capabilities
-- Container needs specific capabilities (NET_ADMIN, NET_RAW, etc.)
-- See README "Note on Capabilities" section
-- Don't use `--privileged` flag
+
+-   Container needs specific capabilities (NET_ADMIN, NET_RAW, etc.)
+-   See README "Note on Capabilities" section
+-   Don't use `--privileged` flag
 
 ### Upgrading
-- **Never** run `pihole -up` inside container
-- Replace container with new image (Docker way)
-- Read release notes before upgrading
-- Backup volumes before upgrade
+
+-   **Never** run `pihole -up` inside container
+-   Replace container with new image (Docker way)
+-   Read release notes before upgrading
+-   Backup volumes before upgrade
 
 ### Watchtower
-- **Don't** use Watchtower for auto-updates
-- Manual updates only (read release notes first)
-- Pi-hole is critical network infrastructure
+
+-   **Don't** use Watchtower for auto-updates
+-   Manual updates only (read release notes first)
+-   Pi-hole is critical network infrastructure
 
 ## Testing
-- Use `test/` directory for automated tests
-- Run `tox` for full test suite
-- Test on multiple architectures if possible
-- Verify DNS functionality after changes
+
+-   Use `test/` directory for automated tests
+-   Run `tox` for full test suite
+-   Test on multiple architectures if possible
+-   Verify DNS functionality after changes
 
 ## Documentation
-- `README.md` - Main documentation
-- `CONTRIBUTING.md` - Contribution guidelines
-- `test/TESTING.md` - Testing guide
-- Examples in `examples/` directory
+
+-   `README.md` - Main documentation
+-   `CONTRIBUTING.md` - Contribution guidelines
+-   `test/TESTING.md` - Testing guide
+-   Examples in `examples/` directory
 
 ## Key Principles
-- **Phoenix Server** - Recreate containers, don't upgrade in-place
-- **Volume Persistence** - Use volumes for config/data
-- **Read Release Notes** - Always check before upgrading
-- **Manual Updates** - No automatic updates for critical infrastructure
 
+-   **Phoenix Server** - Recreate containers, don't upgrade in-place
+-   **Volume Persistence** - Use volumes for config/data
+-   **Read Release Notes** - Always check before upgrading
+-   **Manual Updates** - No automatic updates for critical infrastructure
