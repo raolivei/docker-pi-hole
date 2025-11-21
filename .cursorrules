@@ -1,5 +1,15 @@
 # Docker Pi-hole - Cursor Rules
 
+## Workspace Configuration
+
+**IMPORTANT**: This project is part of the `raolivei` workspace. Workspace-level configuration is managed in the `workspace-config` repository.
+
+- **Workspace Conventions**: See `../workspace-config/docs/PROJECT_CONVENTIONS.md`
+- **Port Conflict Checker**: Run `../workspace-config/scripts/check-ports.sh` if deploying locally
+- **Workspace Scripts**: Available in `../workspace-config/scripts/`
+
+This project uses standard Pi-hole ports (53, 80, 443). Check `workspace-config` for port assignments of other workspace projects to avoid conflicts.
+
 ## Project Overview
 
 Docker containerization of Pi-hole network-wide ad blocker. Fork/maintainer of official Pi-hole Docker image.
@@ -40,8 +50,23 @@ docker-pi-hole/
 -   Follow Pi-hole project conventions
 -   Use conventional commits
 -   Feature branches: `feature/<name>`
+-   **CRITICAL**: Create different branches for different work. Do not mix up work - each branch should focus on a single feature, fix, or task. Keep branches focused and separate.
 -   Test changes before PR
 -   **Version Consistency**: Git tag versions must match Docker image tag versions. When creating a release, ensure the git tag (e.g., `v1.2.3`) matches the Docker image tag used in deployment manifests
+-   **Image Changes**: Any changes to Docker images (Dockerfile, base images, image tags, etc.) must always update the CHANGELOG.md file
+-   **Never run git commands at workspace root**: Always ensure you are in the project directory (`docker-pi-hole/`) before running any git commands. Never run git commands at `/Users/roliveira/WORKSPACE/raolivei`
+
+### Docker Images & Container Registries
+
+-   **Image Locations**: Images are published to Docker Hub and GitHub Container Registry (GHCR)
+-   **Image Tagging**: GitHub Actions automatically creates multiple tags per push:
+    -   Push to `main`: Creates `main`, `latest`, `sha-<commit-hash>` tags
+    -   Push to `dev`: Creates `dev`, `sha-<commit-hash>` tags
+    -   Push git tag (e.g., `v1.0.1`): Creates `v1.0.1`, `1.0`, `sha-<commit-hash>` tags
+-   **When Images Are Pushed**: Only on pushes to `main`/`dev` branches or git tag pushes. PR builds test but don't push images.
+-   **Viewing Images**: Check Docker Hub and https://github.com/users/raolivei/packages
+-   **Testing Images Locally**: Use `./build.sh` to build and test locally before pushing
+-   **Deployment**: Use `latest` tag for automatic updates, or specific version tags (e.g., `v1.0.1`) for production stability
 
 ## Common Tasks
 
